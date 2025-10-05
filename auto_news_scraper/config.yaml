@@ -1,0 +1,105 @@
+# Toggle sites & add feeds here.
+
+Presets allow you to quickly select subsets via CLI --preset <name>.
+
+presets:
+  international: [automotivedive, caranddriver, automotiveworld, motor1, autoblog, motortrend, justauto, topgear, autoweek]
+  vietnam: [autopro, otofun, bonbanh, oto, honda_vn, vinfast]
+
+sites:
+  automotivedive:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.autoblog.com/rss.xml
+     # fallback example (if automotivedive rss unavailable, replace with their official feed when you have it)
+    # TODO: replace with official Automotive Dive RSS if available.
+  caranddriver:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.caranddriver.com/rss/all.xml
+      - https://www.caranddriver.com/auto-news/rss/
+  automotiveworld:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.automotiveworld.com/feed/
+  motor1:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.motor1.com/rss/news/
+     # global news
+  autoblog:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.autoblog.com/rss.xml
+  motortrend:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.motortrend.com/feed/
+  justauto:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.just-auto.com/feed/
+  topgear:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.topgear.com/feeds/news
+  autoweek:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.autoweek.com/arcio/rss/category/news/?output=rss
+  autopro:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://autopro.com.vn/rss/auto.chn
+  otofun:
+    enabled: true
+    type: html
+    start_urls:
+      - https://www.otofun.net/forums/tin-tuc-va-danh-gia-xe.33/
+    item_selector: "div.structItem--thread"
+    title_selector: "div.structItem-title a"
+    link_selector: "div.structItem-title a"
+    time_selector: "time.u-dt"
+    time_attr: "datetime"
+  bonbanh:
+    enabled: true
+    type: html
+    start_urls:
+      - https://bonbanh.com/tin-tuc
+    item_selector: "div.newslist li"
+    title_selector: "h3 a"
+    link_selector: "h3 a"
+    time_selector: "span.date"
+  oto:
+    enabled: true
+    type: rss
+    rss_urls:
+      - https://www.oto.com.vn/feed
+  honda_vn:
+    enabled: false
+    type: html
+    start_urls:
+      - https://www.honda.com.vn/o-to/tin-tuc-su-kien
+    item_selector: "div.news-item"
+    title_selector: "h3 a"
+    link_selector: "h3 a"
+    time_selector: "span.date"
+  vinfast:
+    enabled: false
+    type: html
+    start_urls:
+      - https://vinfastauto.com/vn_vi/tin-tuc
+    item_selector: "div.article-item"
+    title_selector: "a.title"
+    link_selector: "a.title"
+    time_selector: "span.date"
